@@ -36,6 +36,7 @@ const products = [
   { title: 'Devotional 3D frames', category: 'Made with devotion', detail: 'Framed devotional art with a raised 3D figure set against a printed background.', examples: ['Hanuman Ji', 'Lord Ram', 'Lord Ganesha', 'Custom backdrop'], spec: 'Frame size and relief depth confirmed before printing', price: 'Quote after review', kind: 'devotional', image: '/images/catalog/devotional-hanuman-frame.png', alt: 'A framed devotional artwork with a raised 3D Hanuman figure against a crimson mandala background', color: 'amber', order: 'Devotional 3D frame' },
   { title: 'Islamic 3D frames', category: 'Made with care', detail: 'Framed Islamic-inspired art with printed wallpaper and a separate raised 3D relief.', examples: ['Crescent & mosque', 'Kaaba relief', 'Geometric medallion', 'Custom colors'], spec: 'Printed background and raised PLA art, sized to request', price: 'Quote after review', kind: 'islamic', image: '/images/catalog/islamic-crescent-mosque-physical.png', alt: 'A framed Islamic-inspired 3D art print with a raised gold crescent and mosque on teal geometric wallpaper', color: 'green', order: 'Islamic 3D frame' },
   { title: 'Photo-to-3D couple miniatures', category: 'Made from your photo', detail: 'Turn a favorite couple photo into a small custom 3D-printed keepsake.', examples: ['Wedding couple', 'Casual pair', 'Anniversary pose', 'Custom outfit'], spec: 'Share a clear reference photo for a design preview', price: 'Quote after review', kind: 'couples', image: '/images/catalog/couple-miniature-wedding.png', alt: 'A physical FDM-printed wedding couple miniature on a small display base, with visible filament layers', color: 'coral', order: 'Couple miniature from photo' },
+  { title: '3D Wall Art & Panels', category: 'Made to hang', detail: 'Original modular panels, layered reliefs, and custom pieces designed for your wall.', examples: ['Modular wave art', 'Geometric wall tiles', 'Botanical relief', 'Up to 3 colors'], spec: 'Panel size, mounting, and assembly checked for the Bambu Lab A1', price: 'Quote after review', kind: 'wallart', image: '/images/catalog/wall-art-modular-wave.png', alt: 'Original modular 3D-printed wall art assembled from raised matte PLA pieces inside a simple frame', color: 'sage', order: '3D wall art or panel' },
   { title: 'Functional parts', category: 'Useful by design', detail: 'Clips, brackets, hooks, knobs, and simple replacement parts.', spec: 'Fit and material reviewed per request', price: 'Quote after review', kind: 'parts', image: '/images/catalog/functional-parts.jpg', alt: 'A set of 3D-printed knobs, clips, hooks, and gears', color: 'green', order: 'Functional part or repair' },
   { title: 'Collectibles & display pieces', category: 'Show it off', detail: 'Sculptural objects and display pieces for shelves, desks, or gifts.', spec: 'Original or properly licensed designs', price: 'Quote after review', kind: 'collectibles', image: '/images/catalog/collectibles.jpg', alt: 'A colorful 3D-printed owl sculpture on a display base', color: 'coral', order: 'Collectible or display piece' },
 ]
@@ -89,6 +90,12 @@ const categoryOptions = {
     { title: 'Crystal creature', detail: 'A simple sculptural fantasy figure with broad features.' },
     { title: 'Custom creature', detail: 'Describe a new original creature for a quote.' },
   ],
+  wallart: [
+    { title: 'Modular framed wall art', detail: 'A set of separate printed pieces assembled inside a simple frame.' },
+    { title: 'Interlocking geometric tiles', detail: 'Small raised panels arranged together as a custom wall composition.' },
+    { title: 'Layered botanical relief', detail: 'Broad leaf forms printed in layers and mounted to a backing panel.' },
+    { title: 'Custom wall plaque', detail: 'Share a theme, size, and preferred colors for a made-to-order design.' },
+  ],
   couples: [
     { title: 'Wedding couple miniature', detail: 'A simplified pair of figures styled from your wedding photo.' },
     { title: 'Everyday couple miniature', detail: 'A casual standing pose with colors based on your photo.' },
@@ -140,6 +147,7 @@ const categorySearchKeywords = {
   miniatures: 'miniature miniatures toys toy figures articulated flexi animal turtle robot pokemon pokémon',
   characters: 'marvel dc superhero comic hero spiderman spider-man batman superman pokemon pokémon mech robot sci-fi',
   creatures: 'fantasy creature ocean sea forest dragon mini beast articulated animal pokemon pokémon',
+  wallart: 'wall art wallart wall decor décor wall panel panels hanging mounted modular tiles geometric relief plaque sculpture raised 3d print home art decor',
   couples: 'couple couples pair partners wedding bride groom anniversary portrait photo picture custom miniature mini figure figurine 3d print likeness keepsake',
   islamic: 'islam islamic muslim muslims ramadan eid mosque masjid kaaba kaba crescent moon star arabesque geometric arabic wall art frame frames framed 3d relief print',
   devotional: 'devotional religious god hindu hinduism mandir prayer puja pooja spiritual hanuman hanumanji hanuman ji ram rama lord ram ganesha ganesh ganpati framed frame wall art 3d relief deity',
@@ -407,7 +415,7 @@ function OrderSection({ design, selectedItem, onItemChange, categoryDetails, onC
         <div className="form-grid">
           <label>Your name<input name="name" placeholder="Alex Morgan" autoComplete="name" required /></label>
           <label>Email address<input name="email" placeholder="alex@email.com" type="email" autoComplete="email" required /></label>
-          <label>What would you like?<select name="item" value={item} onChange={(event) => { setItem(event.target.value); if (event.target.value !== 'Custom keychain') setKeychainStyle(''); if (event.target.value !== 'Device holder or stand') setDeviceType(''); if (event.target.value !== 'LED light or lamp') setLedStyle(''); if (event.target.value !== 'Character figure or toy') setCharacterStyle(''); onItemChange(event.target.value) }}><option>Custom keychain</option><option>Desk nameplate</option><option>Home or desk print</option><option>Device holder or stand</option><option>Custom photo frame</option><option>Personalized birthday gift</option><option>LED light or lamp</option><option>Character figure or toy</option><option>Functional part or repair</option><option>Miniature or toy</option><option>Collectible or display piece</option><option>Couple miniature from photo</option><option>I have a 3D file to print</option><option>I need design help</option></select></label>
+          <label>What would you like?<select name="item" value={item} onChange={(event) => { setItem(event.target.value); if (event.target.value !== 'Custom keychain') setKeychainStyle(''); if (event.target.value !== 'Device holder or stand') setDeviceType(''); if (event.target.value !== 'LED light or lamp') setLedStyle(''); if (event.target.value !== 'Character figure or toy') setCharacterStyle(''); onItemChange(event.target.value) }}><option>Custom keychain</option><option>Desk nameplate</option><option>Home or desk print</option><option>Device holder or stand</option><option>Custom photo frame</option><option>Personalized birthday gift</option><option>LED light or lamp</option><option>Character figure or toy</option><option>Functional part or repair</option><option>Miniature or toy</option><option>Collectible or display piece</option><option>Couple miniature from photo</option><option>3D wall art or panel</option><option>I have a 3D file to print</option><option>I need design help</option></select></label>
           {item === 'Custom keychain' && <label>Keychain style<select name="keychainStyle" value={keychainStyle} onChange={(event) => setKeychainStyle(event.target.value)}><option value="">Choose a style (optional)</option><option>Fish</option><option>Whale</option><option>Clicker turtle</option><option>Fidget spinner</option><option>Articulated animal</option><option>Custom character (my own or licensed design)</option><option>Other / help me choose</option></select><span className="file-help">For branded characters like Spider-Man or Mario, we’ll ask you to confirm you have permission to print the design.</span></label>}
           {item === 'Device holder or stand' && <label>What is it for?<select name="deviceType" value={deviceType} onChange={(event) => setDeviceType(event.target.value)}><option value="">Choose a device (optional)</option><option>Desktop phone stand</option><option>iPad / tablet holder</option><option>Mobile phone holder</option><option>Other device</option></select><span className="file-help">Include your device model, case thickness, and preferred viewing angle in the notes.</span></label>}
           {item === 'LED light or lamp' && <label>What kind of LED print?<select name="ledStyle" value={ledStyle} onChange={(event) => setLedStyle(event.target.value)}><option value="">Choose a style (optional)</option><option>Desk lamp</option><option>Night light</option><option>LED name sign</option><option>Illuminated photo frame</option><option>Other / help me choose</option></select><span className="file-help">Tell us if you prefer USB or battery power; we’ll confirm lighting parts and suitability before printing.</span></label>}
@@ -493,7 +501,7 @@ function ProductCategoryDetailPage({ item, onBack, onOrder }) {
       </div>
       <div className="category-example-panel"><div><span className="eyebrow">Ways to make it yours</span><h2>Start with a style.</h2><p>Pick a starting point below, then tell us the size, color, and details you have in mind.</p></div><div className="category-example-chips">{examples.map((example) => <span key={example}>{example}</span>)}</div></div>
       <p className="category-print-note">Images are illustrative concepts. We’ll confirm the exact model, material, size, and printability on the Bambu Lab A1 before quoting.</p>
-      {item.kind === 'birthday' ? <BirthdayGiftGallery item={item} onOrder={onOrder} /> : item.kind === 'devotional' ? <DevotionalFramesGallery item={item} onOrder={onOrder} /> : item.kind === 'islamic' ? <IslamicFramesGallery item={item} onOrder={onOrder} /> : item.kind === 'couples' ? <CoupleMiniaturesGallery item={item} onOrder={onOrder} /> : null}
+      {item.kind === 'birthday' ? <BirthdayGiftGallery item={item} onOrder={onOrder} /> : item.kind === 'devotional' ? <DevotionalFramesGallery item={item} onOrder={onOrder} /> : item.kind === 'islamic' ? <IslamicFramesGallery item={item} onOrder={onOrder} /> : item.kind === 'couples' ? <CoupleMiniaturesGallery item={item} onOrder={onOrder} /> : item.kind === 'wallart' ? <WallArtGallery item={item} onOrder={onOrder} /> : null}
       <CategoryOptionsList options={categoryOptions[item.kind]} onSelect={(option) => onOrder({ category: item.title, option: option.title, order: item.order })} />
     </section>
   )
@@ -567,6 +575,24 @@ function CoupleMiniaturesGallery({ item, onOrder }) {
       <div className="couple-gallery-grid">{samples.map((sample) => <article className="couple-sample-card" key={sample.title}>
         <img src={sample.image} alt={sample.alt} loading="lazy" />
         <div className="couple-sample-copy"><span>FDM printed · up to 3 filament colors</span><h3>{sample.title}</h3><p>{sample.detail}</p><button type="button" className="category-option-button" onClick={() => onOrder({ category: item.title, option: `${sample.title} from photo`, order: item.order })}>Start with this style <Arrow /></button></div>
+      </article>)}</div>
+    </section>
+  )
+}
+
+function WallArtGallery({ item, onOrder }) {
+  const designs = [
+    { title: 'Modular Wave Frame', image: '/images/catalog/wall-art-modular-wave.png', alt: 'Framed original modular wall art assembled from separately printed curved PLA pieces, with visible FDM layer lines', detail: 'Flowing printed components arranged by hand inside a simple shadow frame.' },
+    { title: 'Geometric Wall Tiles', image: '/images/catalog/wall-art-geometric-tiles.png', alt: 'Six interlocking 3D-printed geometric relief tiles mounted on a wall with visible layer texture', detail: 'Small relief tiles combine into a larger wall design in your chosen colors.' },
+    { title: 'Botanical Relief', image: '/images/catalog/wall-art-botanical-relief.png', alt: 'Layered 3D-printed botanical wall panel with raised leaves and visible FDM print texture', detail: 'Broad raised leaf shapes add depth to a flat printed backing panel.' },
+  ]
+
+  return (
+    <section className="wall-art-gallery" aria-labelledby="wall-art-gallery-title">
+      <div className="wall-art-gallery-heading"><span className="eyebrow">Original wall pieces</span><h2 id="wall-art-gallery-title">Add dimension to your wall.</h2><p>Choose modular pieces, interlocking tiles, or a layered relief. Larger designs can be split into sections that fit the printer, then assembled and mounted after printing.</p></div>
+      <div className="wall-art-grid">{designs.map((design) => <article className="wall-art-card" key={design.title}>
+        <img src={design.image} alt={design.alt} loading="lazy" />
+        <div className="wall-art-card-copy"><span>FDM printed · up to 3 colors</span><h3>{design.title}</h3><p>{design.detail}</p><button type="button" className="category-option-button" onClick={() => onOrder({ category: item.title, option: design.title, order: item.order })}>Request this style <Arrow /></button></div>
       </article>)}</div>
     </section>
   )
