@@ -5,7 +5,13 @@ const allowedItems = new Set([
   'Custom keychain',
   'Desk nameplate',
   'Home or desk print',
+  'Device holder or stand',
+  'Custom photo frame',
+  'LED light or lamp',
+  'Character figure or toy',
   'Functional part or repair',
+  'Miniature or toy',
+  'Collectible or display piece',
   'I have a 3D file to print',
   'I need design help',
 ])
